@@ -1,1 +1,362 @@
-<h1>Hello world</h1>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Nguyễn Thị Hạnh</title>
+    <!-- Import Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import Phosphor Icons cho nét dễ thương, hiện đại -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rose-100': '#ffe4e6',
+                        'rose-300': '#fda4af',
+                        'rose-400': '#fb7185',
+                        'rose-500': '#f43f5e',
+                        'rose-800': '#9f1239',
+                        'cream': '#FFFAF8',
+                        'blush': '#FCE7EB',
+                        'text-main': '#4A4A4A',
+                    },
+                    fontFamily: {
+                        'serif': ['Lora', 'serif'],
+                        'sans': ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fce7eb; /* Nền trang web màu hồng nhạt lãng mạn */
+            background-image: radial-gradient(#fda4af 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        .cv-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            box-shadow: 0 20px 40px rgba(251, 113, 133, 0.15);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+        }
+
+        /* Responsive cho Mobile */
+        @media (max-width: 768px) { 
+            .cv-container {
+                flex-direction: column;
+                margin: 20px;
+                border-radius: 16px;
+            }
+            .sidebar {
+                width: 100% !important;
+            }
+            .main-content {
+                width: 100% !important;
+            }
+        }
+
+        .sidebar {
+            width: 35%;
+            background-color: #FFFAF8;
+            padding: 40px 30px;
+            border-right: 1px dashed #fda4af;
+        }
+
+        .main-content {
+            width: 65%;
+            padding: 40px;
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: #fb7185;
+            border-bottom: 2px solid #ffe4e6;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #fda4af;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        
+        .skill-dot.empty {
+            background-color: #ffe4e6;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #fb7185;
+            box-shadow: 0 0 0 4px #ffe4e6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 4px);
+            background-color: #ffe4e6;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-text-main antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <div class="cv-container">
+        
+        <!-- CỘT TRÁI (SIDEBAR) -->
+        <div class="sidebar">
+            
+            <!-- Avatar & Tên -->
+            <div class="flex flex-col items-center mb-10 text-center">
+                <div class="w-40 h-40 rounded-full border-4 border-rose-200 p-1 mb-4 shadow-md relative group">
+                    <!-- Placeholder ảnh: Thay URL ảnh của bạn vào src bên dưới -->
+                    <img src="imgs/b3355e59201ba145f80a.jpg" alt="Avatar Hạnh" class="w-full h-full object-cover rounded-full">
+                    <!-- Icon trái tim bay lơ lửng trang trí -->
+                    <div class="absolute -bottom-2 -right-2 bg-white rounded-full p-2 text-rose-400 shadow-sm border border-rose-100">
+                        <i class="ph-fill ph-sparkle text-xl"></i>
+                    </div>
+                </div>
+                
+                <h1 class="font-serif text-3xl font-bold text-rose-800 mb-1">Nguyễn Thị Hạnh</h1>
+                <p class="text-rose-500 font-medium tracking-wide uppercase text-sm mb-3">Chuyên viên Marketing</p>
+                <div class="bg-rose-100 text-rose-800 text-xs px-3 py-1 rounded-full font-medium inline-flex items-center gap-1">
+                    <i class="ph-fill ph-chat-circle-text"></i> Storyteller
+                </div>
+            </div>
+
+            <!-- Liên hệ -->
+            <div class="mb-8">
+                <h2 class="font-serif text-xl text-rose-800 font-semibold mb-4 border-b border-rose-200 pb-2">Liên Hệ</h2>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3 hover:text-rose-500 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shrink-0">
+                            <i class="ph-fill ph-phone"></i>
+                        </div>
+                        <span>0944 423 507</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-rose-500 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shrink-0">
+                            <i class="ph-fill ph-envelope-simple"></i>
+                        </div>
+                        <span class="break-all">hanhuchihaha@email.com</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-rose-500 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shrink-0">
+                            <i class="ph-fill ph-map-pin"></i>
+                        </div>
+                        <span>Hải Phòng, Việt Nam</span>
+                    </li>
+                    <li class="flex items-center gap-3 hover:text-rose-500 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 shrink-0">
+                            <i class="ph-fill ph-link"></i>
+                        </div>
+                        <span>https://www.facebook.com/cas.meomeo/</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Ngoại ngữ -->
+            <div class="mb-8">
+                <h2 class="font-serif text-xl text-rose-800 font-semibold mb-4 border-b border-rose-200 pb-2">Ngoại Ngữ</h2>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium text-sm">Tiếng Anh (IELTS 7.5)</span>
+                        <div>
+                            <span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot"></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium text-sm">Tiếng Trung (HSK 4)</span>
+                        <div>
+                            <span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot"></span><span class="skill-dot empty"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kỹ năng mềm -->
+            <div class="mb-8">
+                <h2 class="font-serif text-xl text-rose-800 font-semibold mb-4 border-b border-rose-200 pb-2">Kỹ Năng Mềm</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-white border border-rose-200 text-rose-600 px-3 py-1 rounded-full text-xs font-medium shadow-sm">Giao tiếp tinh tế</span>
+                    <span class="bg-white border border-rose-200 text-rose-600 px-3 py-1 rounded-full text-xs font-medium shadow-sm">Thuyết trình</span>
+                    <span class="bg-white border border-rose-200 text-rose-600 px-3 py-1 rounded-full text-xs font-medium shadow-sm">Thấu hiểu tâm lý</span>
+                    <span class="bg-white border border-rose-200 text-rose-600 px-3 py-1 rounded-full text-xs font-medium shadow-sm">Làm việc nhóm</span>
+                    <span class="bg-white border border-rose-200 text-rose-600 px-3 py-1 rounded-full text-xs font-medium shadow-sm">Đàm phán</span>
+                </div>
+            </div>
+
+            <!-- Sở thích -->
+            <div>
+                <h2 class="font-serif text-xl text-rose-800 font-semibold mb-4 border-b border-rose-200 pb-2">Sở Thích</h2>
+                <div class="flex gap-4 text-2xl text-rose-400">
+                    <i class="ph-fill ph-book-open-text hover:-translate-y-1 transition-transform cursor-pointer" title="Đọc sách Tâm lý học"></i>
+                    <i class="ph-fill ph-camera hover:-translate-y-1 transition-transform cursor-pointer" title="Nhiếp ảnh"></i>
+                    <i class="ph-fill ph-coffee hover:-translate-y-1 transition-transform cursor-pointer" title="La cà quán cà phê"></i>
+                    <i class="ph-fill ph-music-notes-simple hover:-translate-y-1 transition-transform cursor-pointer" title="Nghe nhạc lofi"></i>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- CỘT PHẢI (MAIN CONTENT) -->
+        <div class="main-content">
+            
+            <!-- Về tôi (Summary) -->
+            <div class="mb-10">
+                <h2 class="section-title">
+                    <i class="ph-fill ph-heart text-rose-300"></i> Mục Tiêu Nghề Nghiệp
+                </h2>
+                <p class="text-sm leading-relaxed text-justify">
+                    Là một cử nhân Marketing với trái tim nhạy cảm và <strong>thế mạnh nổi trội về ngôn ngữ, giao tiếp</strong>. Hạnh tin rằng Marketing không chỉ là bán hàng, mà là nghệ thuật kể những câu chuyện chạm đến cảm xúc. Mục tiêu của mình là trở thành một chuyên gia Truyền thông - Marketing, vận dụng ngôn từ và sự thấu hiểu tâm lý con người để xây dựng các chiến dịch lan tỏa giá trị tích cực, kết nối thương hiệu với khách hàng một cách chân thành nhất.
+                </p>
+            </div>
+
+            <!-- Học vấn -->
+            <div class="mb-10">
+                <h2 class="section-title">
+                    <i class="ph-fill ph-graduation-cap text-rose-300"></i> Học Vấn
+                </h2>
+                <div class="timeline-item">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-rose-800 text-lg">Cao đẳng Bách Khoa (HPC)</h3>
+                        <span class="bg-rose-50 text-rose-600 text-xs px-2 py-1 rounded font-semibold whitespace-nowrap">10/2020 - 06/2024</span>
+                    </div>
+                    <p class="font-medium text-text-main mb-1">Cử nhân chuyên ngành Marketing</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li><strong>GPA:</strong> 3.8/4.0 (Tốt nghiệp loại Giỏi)</li>
+                        <li>Đại sứ Truyền thông của Câu lạc bộ Sinh viên, phụ trách mảng nội dung và MC dẫn chương trình cho hơn 10 sự kiện lớn nhỏ.</li>
+                        <li>Đạt giải Á quân cuộc thi hùng biện "Sức mạnh ngôn từ 2023".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kinh nghiệm làm việc -->
+            <div class="mb-10">
+                <h2 class="section-title">
+                    <i class="ph-fill ph-briefcase text-rose-300"></i> Kinh Nghiệm Làm Việc
+                </h2>
+                
+                <div class="timeline-item">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-rose-800 text-lg">Chuyên viên Sáng tạo Nội dung (Content Creator)</h3>
+                        <span class="bg-rose-50 text-rose-600 text-xs px-2 py-1 rounded font-semibold whitespace-nowrap">01/2024 - Hiện tại</span>
+                    </div>
+                    <p class="font-medium mb-2 italic text-sm">Cổ phần Truyền thông Hoa Hồng (Rose Media JSC)</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>Vận dụng khả năng ngoại ngữ (Anh - Trung) để nghiên cứu xu hướng thị trường quốc tế, chuyển ngữ và áp dụng sáng tạo vào nội dung local.</li>
+                        <li>Sáng tạo kịch bản Tiktok/Reels với phong cách nhẹ nhàng, "chữa lành" đạt trung bình <strong>500K+ lượt xem/video</strong>.</li>
+                        <li>Trực tiếp giao tiếp, phỏng vấn KOLs/Influencers để khai thác câu chuyện thương hiệu.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-rose-800 text-lg">Marketing & PR Intern</h3>
+                        <span class="bg-rose-50 text-rose-600 text-xs px-2 py-1 rounded font-semibold whitespace-nowrap">06/2023 - 12/2023</span>
+                    </div>
+                    <p class="font-medium mb-2 italic text-sm">Công ty Mỹ phẩm Blossom Beauty</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>Hỗ trợ viết Thông cáo báo chí (Press Release) và bài PR đăng trên các trang báo điện tử Kênh 14, Afamily.</li>
+                        <li>Tham gia lên ý tưởng (brainstorming) cho chiến dịch "Vẻ đẹp từ sự dịu dàng" ra mắt dòng son mới, giúp tăng 15% tương tác fanpage.</li>
+                        <li>Chăm sóc khách hàng qua Fanpage, dùng sự khéo léo trong ngôn từ để xử lý các phản hồi (feedback) nhạy cảm.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kỹ năng chuyên môn -->
+            <div>
+                <h2 class="section-title">
+                    <i class="ph-fill ph-star text-rose-300"></i> Kỹ Năng Chuyên Môn
+                </h2>
+                <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-sm">
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium">Content Marketing / Copywriting</span>
+                            <span class="text-rose-500 font-bold">90%</span>
+                        </div>
+                        <div class="w-full bg-rose-100 rounded-full h-2">
+                            <div class="bg-rose-400 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium">Social Media Management</span>
+                            <span class="text-rose-500 font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-rose-100 rounded-full h-2">
+                            <div class="bg-rose-400 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium">Nghiên cứu thị trường & Tâm lý</span>
+                            <span class="text-rose-500 font-bold">80%</span>
+                        </div>
+                        <div class="w-full bg-rose-100 rounded-full h-2">
+                            <div class="bg-rose-400 h-2 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium">Kịch bản (Scriptwriting) & MC</span>
+                            <span class="text-rose-500 font-bold">95%</span>
+                        </div>
+                        <div class="w-full bg-rose-100 rounded-full h-2">
+                            <div class="bg-rose-400 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
